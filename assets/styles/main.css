@@ -1,0 +1,170 @@
+
+/* =====================================
+   CODEQUEST — DARK GAME THEME
+===================================== */
+
+:root {
+    --bg-main: #101426;
+    --bg-panel: #191F35;
+    --bg-card: #202943;
+    --bg-hover: #293451;
+
+    --purple: #A78BFA;
+    --purple-dark: #7C3AED;
+    --cyan: #22D3EE;
+    --gold: #FBBF24;
+
+    --text-primary: #F8FAFC;
+    --text-secondary: #A6B0C5;
+
+    --border: rgba(167, 139, 250, 0.2);
+}
+
+/* Main application */
+
+.stApp {
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+/* Main content */
+
+section.main > div {
+    background: transparent;
+}
+
+/* Headings */
+
+h1, h2, h3 {
+    color: var(--text-primary) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px;
+}
+
+/* Paragraphs */
+
+p, label, .stMarkdown {
+    color: var(--text-secondary);
+}
+
+/* Sidebar */
+
+[data-testid="stSidebar"] {
+    background: #151A2D;
+    border-right: 1px solid var(--border);
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3 {
+    color: white !important;
+}
+
+/* Buttons */
+
+.stButton > button {
+    background: linear-gradient(
+        110deg,
+        var(--purple-dark),
+        #6D5AE6
+    );
+    color: white;
+    border: 1px solid rgba(167, 139, 250, 0.4);
+    border-radius: 10px;
+    padding: 0.55rem 1.2rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(
+        110deg,
+        #8B5CF6,
+        #6366F1
+    );
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(124, 58, 237, 0.3);
+}
+
+/* Inputs */
+
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox div[data-baseweb="select"] {
+    background: #151D32 !important;
+    color: white !important;
+    border: 1px solid var(--border) !important;
+    border-radius: 9px !important;
+}
+
+/* Cards and metrics */
+
+[data-testid="stMetric"] {
+    background: var(--bg-panel);
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+}
+
+[data-testid="stMetricValue"] {
+    color: var(--cyan) !important;
+    font-weight: 700;
+}
+
+/* Progress bars */
+
+.stProgress > div > div > div {
+    background: linear-gradient(
+        90deg,
+        var(--purple-dark),
+        var(--cyan)
+    );
+}
+
+/* Tabs */
+
+.stTabs [data-baseweb="tab"] {
+    color: var(--text-secondary);
+}
+
+.stTabs [aria-selected="true"] {
+    color: var(--cyan) !important;
+    border-bottom-color: var(--cyan) !important;
+}
+
+/* Expanders */
+
+[data-testid="stExpander"] {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Alerts */
+
+[data-testid="stAlert"] {
+    border-radius: 10px;
+}
+
+/* Dividers */
+
+hr {
+    border-color: var(--border);
+}
+
+/* Remove default centered content limitation */
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1450px;
+}
+
+/* Smooth transitions */
+
+.stButton,
+.stMetric,
+[data-testid="stExpander"] {
+    transition: all 0.2s ease;
+}
