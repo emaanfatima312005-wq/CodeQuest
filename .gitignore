@@ -1,36 +1,33 @@
+
 # Python
 __pycache__/
 *.py[cod]
-*.egg-info/
+*.pyo
 
 # Virtual environments
-.venv/
 venv/
+.venv/
 env/
 
 # Environment variables and secrets
 .env
 .env.*
+!.env.example
 .streamlit/secrets.toml
 
-# Datasets
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
+# Databases and user data
+*.db
+*.sqlite
+*.sqlite3
+data/
 
-# Trained models
+# Model files
 *.pkl
 *.joblib
 *.h5
 *.keras
-*.pt
-*.pth
 
-# Jupyter
-.ipynb_checkpoints/
-
-# IDE
+# IDE and editor
 .vscode/
 .idea/
 
@@ -38,24 +35,11 @@ data/processed/*
 .DS_Store
 Thumbs.db
 
-# Logs and local databases
+# Logs and temporary files
 *.log
-*.db
-*.sqlite3
+*.tmp
 
-# Testing
+# Test and coverage cache
 .pytest_cache/
 .coverage
-# Student database and private records
-data/
-*.db
-*.sqlite
-*.sqlite3
-
-# Python environment
-venv/
-__pycache__/
-*.pyc
-
-# Streamlit secrets
-.streamlit/secrets.toml
+htmlcov/
