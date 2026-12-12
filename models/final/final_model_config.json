@@ -1,0 +1,54 @@
+{
+    "project": "CodeQuest",
+    "model_name": "Random Forest + K-Means Cluster Membership",
+    "model_type": "RandomForestClassifier",
+    "clustering_algorithm": "KMeans",
+    "number_of_clusters": 4,
+    "prediction_target": "first_attempt_success",
+    "prediction_classes": {
+        "0": "Unsuccessful",
+        "1": "Successful"
+    },
+    "prediction_threshold": 0.5,
+    "feature_columns": [
+        "previous_attempts",
+        "previous_correct",
+        "previous_incorrect",
+        "previous_accuracy",
+        "previous_challenges",
+        "completed_challenges",
+        "average_attempts",
+        "recent_accuracy",
+        "previous_first_attempt_accuracy",
+        "has_history",
+        "reference_code_length",
+        "reference_line_count",
+        "reference_ast_nodes",
+        "reference_branch_count",
+        "reference_loop_count",
+        "uses_conditionals",
+        "uses_loops",
+        "uses_recursion",
+        "previous_topic_attempts",
+        "previous_topic_accuracy",
+        "has_topic_history",
+        "topic",
+        "cluster_id"
+    ],
+    "cluster_features": [
+        "previous_attempts",
+        "previous_accuracy",
+        "previous_challenges",
+        "average_attempts",
+        "recent_accuracy",
+        "previous_first_attempt_accuracy"
+    ],
+    "test_metrics": {
+        "accuracy": 0.7944,
+        "precision": 0.8267,
+        "recall": 0.8107,
+        "f1_score": 0.8186,
+        "roc_auc": 0.8576
+    },
+    "cold_start_cluster_id": "-1"
+}
