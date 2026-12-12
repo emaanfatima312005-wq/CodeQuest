@@ -1,0 +1,43 @@
+{
+    "model": "K-Means",
+    "n_clusters": 4,
+    "cluster_features": [
+        "previous_attempts",
+        "previous_accuracy",
+        "previous_challenges",
+        "average_attempts",
+        "recent_accuracy",
+        "previous_first_attempt_accuracy"
+    ],
+    "cluster_names": {
+        "0": "Developing Learners",
+        "1": "Improving Learners",
+        "2": "High-Accuracy Learners",
+        "3": "High-Retry Learners",
+        "-1": "Cold-Start Learners"
+    },
+    "cold_start_label": -1,
+    "random_state": 42,
+    "sklearn_version": "1.6.1",
+    "training_silhouette": 0.4679971302784959,
+    "validation_silhouette": 0.4128962453143577,
+    "mean_stability_ari": 0.99740548997563,
+    "stability_std": 0.005644184241472043,
+    "training_cluster_counts": {
+        "0": 430,
+        "1": 418,
+        "2": 400,
+        "3": 12
+    },
+    "validation_cluster_counts": {
+        "1": 146,
+        "2": 98,
+        "0": 96
+    },
+    "limitations": [
+        "Cluster 3 contains only 12 training samples.",
+        "Cluster 3 has no validation samples.",
+        "Profiles represent behavioural snapshots.",
+        "Stability was measured across random seeds."
+    ]
+}

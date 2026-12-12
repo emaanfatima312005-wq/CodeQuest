@@ -1,0 +1,4 @@
+Dataset,Samples,Students,Successful,Unsuccessful,Success Rate (%),Sample Percentage
+Training,1514,232,845,669,55.81,66.87
+Validation,390,50,220,170,56.41,17.23
+Testing,360,50,206,154,57.22,15.9

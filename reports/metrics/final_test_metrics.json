@@ -1,0 +1,8 @@
+{
+    "model": "Random Forest + K-Means Cluster Membership",
+    "test_accuracy": 0.7944444444444444,
+    "test_precision": 0.8267326732673267,
+    "test_recall": 0.8106796116504854,
+    "test_f1": 0.8186274509803921,
+    "test_roc_auc": 0.8576314462236793
+}

@@ -1,0 +1,15 @@
+{
+    "total_submissions": 5105,
+    "total_students": 332,
+    "total_assignments": 36,
+    "total_modules": 4,
+    "correct_submissions": 2526,
+    "incorrect_submissions": 2579,
+    "overall_accuracy": 0.4948090107737512,
+    "average_submissions_per_student": 15.376506024096386,
+    "student_challenge_pairs": 2264,
+    "first_attempt_success_rate": 0.5613957597173145,
+    "missing_values": 0,
+    "earliest_submission": "2016-10-24 06:31:28",
+    "latest_submission": "2017-12-13 15:15:21"
+}

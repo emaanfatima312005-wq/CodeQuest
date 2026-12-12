@@ -1,0 +1,34 @@
+{
+    "dummy_classifier": {
+        "model": "Dummy Classifier",
+        "validation_accuracy": 0.5641025641025641,
+        "validation_precision": 0.5641025641025641,
+        "validation_recall": 1.0,
+        "validation_f1": 0.7213114754098361,
+        "validation_roc_auc": 0.5
+    },
+    "logistic_regression": {
+        "model": "Logistic Regression",
+        "training_accuracy": 0.5845442536327609,
+        "training_f1": 0.7051101734646038,
+        "validation_accuracy": 0.5641025641025641,
+        "validation_precision": 0.5786163522012578,
+        "validation_recall": 0.8363636363636363,
+        "validation_f1": 0.6840148698884758,
+        "validation_roc_auc": 0.5857887700534758
+    },
+    "random_state": 42,
+    "feature_columns": [
+        "previous_attempts",
+        "previous_correct",
+        "previous_incorrect",
+        "previous_accuracy",
+        "previous_challenges",
+        "completed_challenges",
+        "average_attempts",
+        "recent_accuracy",
+        "previous_first_attempt_accuracy",
+        "has_history"
+    ],
+    "sklearn_version": "1.6.1"
+}

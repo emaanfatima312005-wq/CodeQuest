@@ -1,0 +1,58 @@
+{
+    "advanced_logistic_regression": {
+        "model": "Advanced Logistic Regression",
+        "training_accuracy": 0.6743725231175693,
+        "training_f1": 0.7342318059299191,
+        "validation_accuracy": 0.6025641025641025,
+        "validation_precision": 0.6326530612244898,
+        "validation_recall": 0.7045454545454546,
+        "validation_f1": 0.6666666666666666,
+        "validation_roc_auc": 0.6866844919786097
+    },
+    "advanced_random_forest": {
+        "model": "Advanced Random Forest",
+        "training_accuracy": 0.8143989431968296,
+        "training_f1": 0.8304164152082076,
+        "validation_accuracy": 0.7461538461538462,
+        "validation_precision": 0.784037558685446,
+        "validation_recall": 0.759090909090909,
+        "validation_f1": 0.7713625866050808,
+        "validation_roc_auc": 0.8450267379679144
+    },
+    "selected_supervised_model": "Advanced Random Forest",
+    "selection_basis": "Validation performance",
+    "feature_columns": [
+        "previous_attempts",
+        "previous_correct",
+        "previous_incorrect",
+        "previous_accuracy",
+        "previous_challenges",
+        "completed_challenges",
+        "average_attempts",
+        "recent_accuracy",
+        "previous_first_attempt_accuracy",
+        "has_history",
+        "reference_code_length",
+        "reference_line_count",
+        "reference_ast_nodes",
+        "reference_branch_count",
+        "reference_loop_count",
+        "uses_conditionals",
+        "uses_loops",
+        "uses_recursion",
+        "previous_topic_attempts",
+        "previous_topic_accuracy",
+        "has_topic_history",
+        "topic"
+    ],
+    "random_state": 42,
+    "sklearn_version": "1.6.1",
+    "proposal_targets": {
+        "f1": 0.75,
+        "roc_auc": 0.8
+    },
+    "validation_targets_achieved": {
+        "f1": true,
+        "roc_auc": true
+    }
+}

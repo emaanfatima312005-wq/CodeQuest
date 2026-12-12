@@ -1,0 +1,44 @@
+CODEQUEST - K-MEANS TECHNICAL FINDINGS
+
+1. Six historical behavioural features were
+   selected for unsupervised clustering.
+
+2. StandardScaler was fitted using training
+   samples with historical observations.
+
+3. K values from 2 to 10 were investigated.
+
+4. K=4 achieved the highest training
+   silhouette score of approximately 0.4680.
+
+5. Validation silhouette score was 0.4129.
+
+6. Mean Adjusted Rand Index across ten random
+   seeds was 0.9974, demonstrating high
+   initialization stability.
+
+7. Four behavioural profiles were identified:
+   - Developing Learners
+   - Improving Learners
+   - High-Accuracy Learners
+   - High-Retry Learners
+
+8. Cluster 3 contained only 12 training
+   samples and no validation samples.
+
+9. Cold-start learners were excluded from
+   clustering and assigned a separate
+   designation during inference.
+
+10. PCA was used for visualization, not
+    as input to the clustering algorithm.
+
+11. K=3 and K=4 will be compared during
+    combined Random Forest experiments.
+
+12. Cluster profiles describe behavioural
+    snapshots rather than permanent student
+    ability classifications.
+
+13. The held-out test dataset has not yet
+    been used for model evaluation.

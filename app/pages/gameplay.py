@@ -17,6 +17,7 @@ from utils.database import (
     get_attempt_history,
 )
 from game.rewards import calculate_level
+from src.adaptive_engine import evaluate_mission
 
 
 def show_gameplay():
@@ -83,6 +84,38 @@ def show_gameplay():
 
     st.session_state.current_mission = mission_id
     st.session_state.selected_mission = mission_id
+
+        # AI-powered adaptive learning recommendation.
+    st.divider()
+    st.subheader("🤖 Your AI Learning Assistant")
+
+    try:
+        adaptive_result = evaluate_mission(
+            student_id,
+            mission,
+        )
+
+        probability = adaptive_result["success_probability"]
+        strategy = adaptive_result["strategy"]
+
+        st.metric(
+            "Predicted Success Probability",
+            f"{probability:.2%}",
+        )
+
+        if strategy == "REVIEW":
+            st.warning(adaptive_result["message"])
+
+        elif strategy == "GUIDED_PRACTICE":
+            st.info(adaptive_result["message"])
+
+        else:
+            st.success(adaptive_result["message"])
+
+    except Exception as error:
+        st.warning(
+            f"AI recommendation is temporarily unavailable: {error}"
+        )
 
     # Student statistics.
     col1, col2, col3 = st.columns(3)

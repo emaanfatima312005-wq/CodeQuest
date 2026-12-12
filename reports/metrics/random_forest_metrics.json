@@ -1,0 +1,43 @@
+{
+    "initial_random_forest": {
+        "model": "Random Forest",
+        "training_accuracy": 0.6796565389696169,
+        "training_f1": 0.7581047381546134,
+        "validation_accuracy": 0.6102564102564103,
+        "validation_precision": 0.6197183098591549,
+        "validation_recall": 0.8,
+        "validation_f1": 0.6984126984126984,
+        "validation_roc_auc": 0.6536764705882354
+    },
+    "optimized_random_forest": {
+        "model": "Optimized Random Forest",
+        "training_accuracy": 0.6869220607661823,
+        "training_f1": 0.7651139742319127,
+        "validation_accuracy": 0.6153846153846154,
+        "validation_precision": 0.6190476190476191,
+        "validation_recall": 0.8272727272727273,
+        "validation_f1": 0.708171206225681,
+        "validation_roc_auc": 0.6507085561497328
+    },
+    "best_parameters": {
+        "max_depth": 8,
+        "min_samples_leaf": 3,
+        "min_samples_split": 10,
+        "n_estimators": 100
+    },
+    "cross_validation_roc_auc": 0.5902956986878968,
+    "feature_columns": [
+        "previous_attempts",
+        "previous_correct",
+        "previous_incorrect",
+        "previous_accuracy",
+        "previous_challenges",
+        "completed_challenges",
+        "average_attempts",
+        "recent_accuracy",
+        "previous_first_attempt_accuracy",
+        "has_history"
+    ],
+    "random_state": 42,
+    "sklearn_version": "1.6.1"
+}
