@@ -168,3 +168,303 @@ hr {
 [data-testid="stExpander"] {
     transition: all 0.2s ease;
 }
+
+/* =====================================
+   CODEQUEST HOME PAGE
+===================================== */
+
+.cq-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 38px;
+    margin: 10px 0 22px;
+    border-radius: 22px;
+    border: 1px solid rgba(167, 139, 250, 0.35);
+    background:
+        radial-gradient(circle at 85% 20%,
+            rgba(34, 211, 238, 0.18), transparent 35%),
+        linear-gradient(120deg, #202943, #30265a);
+    min-height: 230px;
+}
+
+.cq-hero-content {
+    max-width: 650px;
+}
+
+.cq-eyebrow {
+    color: #22D3EE;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.cq-hero h1 {
+    color: #FFFFFF !important;
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin-bottom: 12px;
+}
+
+.cq-hero p {
+    color: #CBD5E1 !important;
+    font-size: 1.05rem;
+    line-height: 1.7;
+}
+
+.cq-robot {
+    font-size: 6rem;
+    min-width: 110px;
+    text-align: center;
+    filter: drop-shadow(0 8px 20px rgba(34, 211, 238, 0.25));
+}
+
+.cq-panel {
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    background: #191F35;
+}
+
+.cq-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #F8FAFC;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.cq-panel-heading strong {
+    color: #22D3EE;
+}
+
+.cq-progress-track {
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #293451;
+}
+
+.cq-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #7C3AED, #22D3EE);
+    transition: width 0.4s ease;
+}
+
+.cq-muted {
+    color: #A6B0C5 !important;
+    font-size: 0.9rem;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+.cq-topic-card {
+    min-height: 175px;
+    padding: 20px;
+    margin-bottom: 16px;
+    border-radius: 16px;
+    border: 1px solid rgba(167, 139, 250, 0.25);
+    background: linear-gradient(145deg, #202943, #191F35);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cq-topic-card:hover {
+    transform: translateY(-4px);
+    border-color: #22D3EE;
+}
+
+.cq-topic-icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+}
+
+.cq-topic-card h4 {
+    color: #F8FAFC !important;
+    font-size: 1.05rem;
+    margin-bottom: 8px;
+}
+
+.cq-topic-card p {
+    color: #A6B0C5 !important;
+    font-size: 0.88rem;
+    line-height: 1.5;
+}
+
+@media (max-width: 650px) {
+    .cq-hero {
+        padding: 24px;
+    }
+
+    .cq-robot {
+        font-size: 3.5rem;
+        min-width: 65px;
+    }
+}
+
+/* =====================================
+   CODEQUEST WORLD MAP
+===================================== */
+
+.cq-map-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 38px;
+    margin: 10px 0 24px;
+    border-radius: 22px;
+    border: 1px solid rgba(34, 211, 238, 0.3);
+    background:
+        radial-gradient(
+            circle at 85% 20%,
+            rgba(34, 211, 238, 0.2),
+            transparent 35%
+        ),
+        linear-gradient(120deg, #202943, #30265a);
+    min-height: 220px;
+}
+
+.cq-map-eyebrow {
+    color: #22D3EE;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.cq-map-hero h1 {
+    color: #FFFFFF !important;
+    font-size: clamp(1.8rem, 4vw, 2.7rem);
+}
+
+.cq-map-hero p {
+    color: #CBD5E1 !important;
+    font-size: 1rem;
+}
+
+.cq-map-robot {
+    font-size: 5.5rem;
+    min-width: 100px;
+    text-align: center;
+}
+
+.cq-map-progress {
+    padding: 22px;
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 16px;
+    background: #191F35;
+}
+
+.cq-map-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    color: #F8FAFC;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.cq-map-progress-heading strong {
+    color: #22D3EE;
+}
+
+.cq-map-progress-track {
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #293451;
+}
+
+.cq-map-progress-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(90deg, #7C3AED, #22D3EE);
+    transition: width 0.4s ease;
+}
+
+.cq-map-progress p {
+    color: #A6B0C5;
+    font-size: 0.9rem;
+    margin-top: 12px;
+    margin-bottom: 0;
+}
+
+.cq-zone-heading {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 18px;
+    margin: 18px 0 14px;
+    border-radius: 12px;
+    background: linear-gradient(120deg, #202943, #191F35);
+}
+
+.cq-zone-icon {
+    font-size: 2.2rem;
+}
+
+.cq-zone-information {
+    flex: 1;
+}
+
+.cq-zone-information h3 {
+    color: #F8FAFC !important;
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.cq-zone-information p {
+    color: #A6B0C5 !important;
+    margin: 5px 0 0;
+    font-size: 0.85rem;
+}
+
+.cq-zone-count {
+    color: #22D3EE;
+    font-weight: 800;
+    font-size: 1.05rem;
+}
+
+.cq-mission-status {
+    text-align: center;
+    padding: 7px 5px;
+    border-radius: 8px;
+    font-size: 0.72rem;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.cq-mission-status.completed {
+    color: #34D399;
+    background: rgba(52, 211, 153, 0.12);
+}
+
+.cq-mission-status.unlocked {
+    color: #22D3EE;
+    background: rgba(34, 211, 238, 0.12);
+}
+
+.cq-mission-status.locked {
+    color: #A6B0C5;
+    background: rgba(166, 176, 197, 0.1);
+}
+
+@media (max-width: 650px) {
+    .cq-map-hero {
+        padding: 24px;
+    }
+
+    .cq-map-robot {
+        font-size: 3rem;
+        min-width: 55px;
+    }
+
+    .cq-zone-heading {
+        gap: 10px;
+        padding: 13px;
+    }
+}

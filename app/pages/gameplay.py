@@ -20,7 +20,27 @@ from game.rewards import calculate_level
 from src.adaptive_engine import evaluate_mission
 
 
+# --------------------------------------------------
+# NAVIGATION CALLBACK
+# --------------------------------------------------
+
+def go_to_next_mission(next_mission_id, next_mission_label):
+    """
+    Select the next mission before Streamlit
+    recreates the mission selection widget.
+    """
+    st.session_state["selected_mission"] = next_mission_id
+    st.session_state["gameplay_mission_selector"] = (
+        next_mission_label
+    )
+
+
+# --------------------------------------------------
+# GAMEPLAY PAGE
+# --------------------------------------------------
+
 def show_gameplay():
+
     initialize_session()
 
     student = st.session_state.get("current_student")
@@ -35,6 +55,7 @@ def show_gameplay():
     load_student_progress()
 
     st.title("⚔️ CodeQuest Missions")
+
     st.write(
         f"Welcome, {student['full_name']}! "
         "Complete Python challenges to help your robot explore the world."
@@ -85,7 +106,10 @@ def show_gameplay():
     st.session_state.current_mission = mission_id
     st.session_state.selected_mission = mission_id
 
-        # AI-powered adaptive learning recommendation.
+    # --------------------------------------------------
+    # AI LEARNING ASSISTANT
+    # --------------------------------------------------
+
     st.divider()
     st.subheader("🤖 Your AI Learning Assistant")
 
@@ -117,11 +141,17 @@ def show_gameplay():
             f"AI recommendation is temporarily unavailable: {error}"
         )
 
-    # Student statistics.
+    # --------------------------------------------------
+    # STUDENT STATISTICS
+    # --------------------------------------------------
+
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.metric("⭐ Total XP", st.session_state.total_xp)
+        st.metric(
+            "⭐ Total XP",
+            st.session_state.total_xp,
+        )
 
     with col2:
         st.metric(
@@ -137,7 +167,10 @@ def show_gameplay():
 
     st.divider()
 
-    # Mission information.
+    # --------------------------------------------------
+    # MISSION INFORMATION
+    # --------------------------------------------------
+
     st.subheader(f"🤖 {mission.title}")
 
     st.write(mission.description)
@@ -149,7 +182,10 @@ def show_gameplay():
         f"Reward: {mission.xp} XP"
     )
 
-    # Code editor.
+    # --------------------------------------------------
+    # CODE EDITOR
+    # --------------------------------------------------
+
     st.subheader("💻 Your Python Code")
 
     code = st.text_area(
@@ -159,12 +195,21 @@ def show_gameplay():
         key=f"mission_code_{mission.id}",
     )
 
-    # Hint button.
-    if st.button("💡 Show Hint", key=f"hint_{mission.id}"):
+    # --------------------------------------------------
+    # HINT BUTTON
+    # --------------------------------------------------
+
+    if st.button(
+        "💡 Show Hint",
+        key=f"hint_{mission.id}",
+    ):
         record_hint(mission.id)
         st.warning(f"Hint: {mission.hint}")
 
-    # Submit solution.
+    # --------------------------------------------------
+    # SUBMIT SOLUTION
+    # --------------------------------------------------
+
     if st.button(
         "🚀 Submit Solution",
         type="primary",
@@ -173,7 +218,7 @@ def show_gameplay():
 
         result = validate_code(mission.id, code)
 
-        # Get the student's previous attempts.
+        # Get previous attempts.
         student_attempts = get_attempt_history(student_id)
 
         previous_attempts = [
@@ -188,7 +233,7 @@ def show_gameplay():
             mission.id, 0
         )
 
-        # Save this attempt to the database.
+        # Save attempt to database.
         save_attempt(
             student_id=student_id,
             mission_id=mission.id,
@@ -206,10 +251,12 @@ def show_gameplay():
 
             if first_completion:
                 st.balloons()
+
                 st.success(
                     f"🎉 Mission completed! "
                     f"You earned {mission.xp} XP!"
                 )
+
             else:
                 st.info(
                     "You have already earned XP for this mission."
@@ -221,13 +268,65 @@ def show_gameplay():
         else:
             st.error(result["message"])
 
-    # Completion status.
+    # --------------------------------------------------
+    # COMPLETION STATUS AND NEXT MISSION
+    # --------------------------------------------------
+
     if mission.id in st.session_state.completed_missions:
+
         st.success("✅ This mission is already completed!")
+
+        mission_index = next(
+            (
+                index
+                for index, item in enumerate(missions)
+                if item.id == mission.id
+            ),
+            -1,
+        )
+
+        if mission_index != -1:
+
+            if mission_index < len(missions) - 1:
+
+                next_mission = missions[mission_index + 1]
+
+                st.success(
+                    f"🎉 Ready for your next challenge: "
+                    f"{next_mission.title}"
+                )
+
+                next_mission_label = (
+                    f"Mission {next_mission.id}: "
+                    f"{next_mission.title}"
+                )
+
+                st.button(
+                    "➡️ Next Mission",
+                    type="primary",
+                    use_container_width=True,
+                    key=f"next_mission_{mission.id}",
+                    on_click=go_to_next_mission,
+                    args=(
+                        next_mission.id,
+                        next_mission_label,
+                    ),
+                )
+
+            else:
+                st.balloons()
+
+                st.success(
+                    "🏆 Congratulations! You have completed "
+                    "all 15 CodeQuest missions!"
+                )
 
     st.divider()
 
-    # Persistent attempt information.
+    # --------------------------------------------------
+    # PERSISTENT ATTEMPT INFORMATION
+    # --------------------------------------------------
+
     student_attempts = get_attempt_history(student_id)
 
     mission_attempts = [
