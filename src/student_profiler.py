@@ -5,24 +5,17 @@ import ast
 import textwrap
 
 from utils.database import get_attempt_history
+from game.game_engine import get_all_missions
 
 
 # Reference solutions are used to calculate challenge complexity.
 # These are separate from the code students submit.
-REFERENCE_SOLUTIONS = {
-    1: '''temperature = 35
 
-if temperature > 30:
-    print("Hot")
-else:
-    print("Cool")
-''',
-    2: '''for number in range(1, 6):
-    print(number)
-''',
-    3: '''for number in range(1, 4):
-    print(number * 10)
-''',
+
+# Load reference solutions directly from the mission definitions.
+REFERENCE_SOLUTIONS = {
+    mission.id: mission.reference_solution
+    for mission in get_all_missions()
 }
 
 
